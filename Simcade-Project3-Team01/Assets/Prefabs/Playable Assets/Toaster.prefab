@@ -181,3 +181,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e7ce9634bec58344ae3097e586752dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Toaster
+  GameOver: 0
+  GameLost: 0
+  type: 0
+  timeLeft: 60
+  amountOfToasts: 10
