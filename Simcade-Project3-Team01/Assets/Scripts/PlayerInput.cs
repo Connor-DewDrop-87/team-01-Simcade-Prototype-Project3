@@ -46,7 +46,7 @@ public class Player : MonoBehaviour
     public bool powerBarUp = false;
     public GameObject powerBarReference;
     public float powerBarSpeed = 3f;
-
+    Toaster toasterReference;
     void OnValidate()
     {
         // Snap values to increments of 0.5
@@ -67,14 +67,25 @@ public class Player : MonoBehaviour
         powerBarReference.SetActive(false);
         //Hide the cursor. Hit ESC to bring it back.
         Cursor.lockState = CursorLockMode.Locked;
+        toasterReference = GameObject.Find("Toaster").GetComponent<Toaster>();
     }
 
     void Update()
     {
+        if (toasterReference.GameOver==true)
+        {
+            // Do Nothing
+            return;
+        }
         HandleMouseLook();
         HandleMovement();
         if (Input.GetKeyDown(KeyCode.Q))
         {
+            if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
+            {
+                // Don't do anything if the Game Type is LIMIT and the Toast Amount is 0
+                return;
+            }
             // Bring Up Power Bar Indicator
             if (powerBarUp==false)
             {
@@ -86,6 +97,11 @@ public class Player : MonoBehaviour
             {
                 HandlePowerDistance();
                 CreateToast();
+                // Decrease the amount of Toasts if the GameType is LIMIT
+                if (toasterReference.type == Toaster.GameType.LIMIT)
+                {
+                    toasterReference.amountOfToasts--;
+                }
                 // Don't show power bar
                 powerBarUp = false;
                 powerBarReference.SetActive(false);
