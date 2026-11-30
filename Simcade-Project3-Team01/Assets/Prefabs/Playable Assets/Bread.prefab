@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7794074671405271516}
   - component: {fileID: 6409242576466006433}
   - component: {fileID: 6191033180844896616}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bread
   m_TagString: Bread
   m_Icon: {fileID: 0}
@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afd65ae783410d84d8b4728447867761, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Toast
-  force: {x: 1.9523056, y: 8, z: 6.047694}
+  force: {x: 1.6651716, y: 8.442808, z: 6.7776365}
   despawnTime: 5
 --- !u!54 &6191033180844896616
 Rigidbody:
@@ -147,7 +147,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 72
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1

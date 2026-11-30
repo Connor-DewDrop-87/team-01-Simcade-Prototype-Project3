@@ -64,6 +64,7 @@ public class Player : MonoBehaviour
         //This sucker uses the CC instead of the RB.
         controller = GetComponent<CharacterController>();
         powerBarReference = GameObject.Find("PowerBar");
+        powerBarReference.SetActive(false);
         //Hide the cursor. Hit ESC to bring it back.
         Cursor.lockState = CursorLockMode.Locked;
     }
@@ -120,12 +121,11 @@ public class Player : MonoBehaviour
         if (controller.isGrounded && velocity.y < 0f)
             velocity.y = -2f;
 
-        //Input
+        //Input (Player can only move on the X Axis)
         float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
 
         //Calculate target movement direction
-        Vector3 move = transform.right * x + transform.forward * z;
+        Vector3 move = transform.right * x;
 
         // Determine current speed
         float currentSpeed = moveSpeed;
@@ -205,6 +205,7 @@ public class Player : MonoBehaviour
         {
             powerBarSpeed *= -1;
         }
+        powerBarReference.transform.localScale = new Vector3(1, Power / maxPower, 1);
     }
 
     void CreateToast()
