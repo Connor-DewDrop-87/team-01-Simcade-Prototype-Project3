@@ -36,11 +36,16 @@ public class Player : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
     private float xRotation = 0;
+    private float yRotation = 0;
     [Header("Insert Toast Here")]
     public GameObject toastPrefab;
     public float Power = 10;
+    public float maxPower = 10;
     public Vector3 strikeAngleForce;
     public Vector3 toastOffSet;
+    public bool powerBarUp = false;
+    public GameObject powerBarReference;
+    public float powerBarSpeed = 3f;
 
     void OnValidate()
     {
@@ -58,7 +63,7 @@ public class Player : MonoBehaviour
 
         //This sucker uses the CC instead of the RB.
         controller = GetComponent<CharacterController>();
-
+        powerBarReference = GameObject.Find("PowerBar");
         //Hide the cursor. Hit ESC to bring it back.
         Cursor.lockState = CursorLockMode.Locked;
     }
@@ -69,22 +74,38 @@ public class Player : MonoBehaviour
         HandleMovement();
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            HandlePower();
-            CreateToast();
+            // Bring Up Power Bar Indicator
+            if (powerBarUp==false)
+            {
+                powerBarUp = true;
+                powerBarReference.SetActive(true);
+            }
+            // While Power Bar is Up, Throw the Toast
+            else
+            {
+                HandlePowerDistance();
+                CreateToast();
+                // Don't show power bar
+                powerBarUp = false;
+                powerBarReference.SetActive(false);
+                // Reset Power
+                Power = 0;
+            } 
+        }
+        // Only while the Power Bar is up, animate the Power Bar
+        if (powerBarUp==true)
+        {
+            HandlePowerBar();
         }
     }
 
     void HandleMouseLook()
     {
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity; //These are not scaled by deltaTime. If things get jittery, add * Time.deltaTime and increase sensivity by 100x
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        yRotation += mouseX;
+        yRotation = Mathf.Clamp(yRotation, -85f, 85f);
+        transform.localRotation = Quaternion.Euler(0, yRotation, 0);
 
-        xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -85f, 85f);  //Camera can't move past 85 degrees or -85 degrees. TECHNICALLY radians, but you know what I mean.
-
-        CameraRef.localRotation = Quaternion.Euler(xRotation, 0f, 0f);  //Oy-ler. Only the camera can move up and down.
-        transform.Rotate(mouseX*Vector3.up);
-        //transform.rotation = new Vector3(transform.rotation.x, Mathf.Clamp(transform.rotation.y, 90f, 270f), transform.rotation.z);
     }
 
     void HandleMovement()
@@ -154,7 +175,7 @@ public class Player : MonoBehaviour
         controller.Move(Vector3.up * velocity.y * Time.deltaTime);
     }
 
-    void HandlePower()
+    void HandlePowerDistance()
     {
         // Find Where to throw the Toast Based on Theta
         float zPoint = 0;
@@ -173,7 +194,17 @@ public class Player : MonoBehaviour
             zPoint = Power * (1 + angleTheta);
             xPoint = Power * (angleTheta);
         }
+        // Calculate the Force/Direction of the Bread
         strikeAngleForce = new Vector3(xPoint, Power, zPoint);
+    }
+
+    void HandlePowerBar()
+    {
+        Power += Time.deltaTime * powerBarSpeed;
+        if (Power > maxPower || Power < 0)
+        {
+            powerBarSpeed *= -1;
+        }
     }
 
     void CreateToast()

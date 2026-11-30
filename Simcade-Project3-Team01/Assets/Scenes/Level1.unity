@@ -2299,6 +2299,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3286309474309599375, guid: 0b66156730768c943b247f0230a43310, type: 3}
+      propertyPath: Power
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3286309474309599375, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: toastOffSet.y
       value: 0.65
       objectReference: {fileID: 0}
@@ -2360,7 +2364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6632980849493042479, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.656
+      value: -3.79
       objectReference: {fileID: 0}
     - target: {fileID: 6632980849493042479, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: m_LocalPosition.y

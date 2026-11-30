@@ -101,6 +101,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8951435363283941909}
   - component: {fileID: 5553617967417688254}
+  - component: {fileID: 1622807737338332891}
+  - component: {fileID: 6575944752534618726}
   m_Layer: 0
   m_Name: Toaster
   m_TagString: Untagged
@@ -146,3 +148,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3106855040571918835, guid: 62ed9242478ad22469bf23bafc7aa750, type: 3}
+--- !u!65 &1622807737338332891
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6348648206096824931}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.42, y: 0.11, z: 0.7}
+  m_Center: {x: 0, y: 0.43, z: -0.02}
+--- !u!114 &6575944752534618726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6348648206096824931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7ce9634bec58344ae3097e586752dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Toaster
