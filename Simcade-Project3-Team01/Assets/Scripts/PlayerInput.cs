@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
             return;
         }
         HandleMouseLook();
-        HandleMovement();
+        //HandleMovement();
         if (Input.GetKeyDown(KeyCode.Q))
         {
             if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
