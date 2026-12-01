@@ -7,9 +7,9 @@ https://assetstore.unity.com/packages/3d/props/interior/low-poly-kitchen-set-303
 
 Asset sourced from the Unity Asset Store and made by Hunter Arc Studio
 
-https://assetstore.unity.com/packages/3d/props/electronics/appliances-snapnset-starter-low-poly-assets-180419
+https://assetstore.unity.com/packages/3d/props/3d-low-poly-modular-household-starter-pack-390864
 
-Asset sourced from the Unity Asset Store and made by Alstra Infinite
+Asset sourced from the Unity Asset Store and made by JeffamazedDev
 # Bread Model
 https://assetstore.unity.com/packages/3d/props/food/stylized-bread-serving-279531
 
