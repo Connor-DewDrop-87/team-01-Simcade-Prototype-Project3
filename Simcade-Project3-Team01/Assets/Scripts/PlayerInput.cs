@@ -78,7 +78,6 @@ public class Player : MonoBehaviour
             return;
         }
         HandleMouseLook();
-        //HandleMovement();
         if (Input.GetKeyDown(KeyCode.Q))
         {
             if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
@@ -203,15 +202,20 @@ public class Player : MonoBehaviour
         {
             zPoint = Power * (1 - angleTheta);
             xPoint = Power * (angleTheta);
+            toastOffSet.z = 1 - angleTheta;
+            toastOffSet.x = angleTheta;
         }
         // Quadrent 2 (Left Forward)
         if (angleTheta < 0 && angleTheta >= -0.7071068f)
         {
             zPoint = Power * (1 + angleTheta);
             xPoint = Power * (angleTheta);
+            toastOffSet.z = 1 + angleTheta;
+            toastOffSet.x = angleTheta;
         }
         // Calculate the Force/Direction of the Bread
         strikeAngleForce = new Vector3(xPoint, Power, zPoint);
+        
     }
 
     void HandlePowerBar()
@@ -229,7 +233,7 @@ public class Player : MonoBehaviour
         Toast tb = toastPrefab.GetComponent<Toast>();
         tb.force = strikeAngleForce;
         // Ensures the Toast Spawns on the Player
-        Instantiate(toastPrefab,this.transform.position+toastOffSet,this.transform.rotation);
+        Instantiate(toastPrefab,CameraRef.position+toastOffSet,this.transform.rotation);
     }
 
 

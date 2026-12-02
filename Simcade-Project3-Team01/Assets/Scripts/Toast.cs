@@ -12,6 +12,7 @@ public class Toast : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.AddForceAtPosition(force, Vector3.zero);
+        Debug.Log($"Starting Point: {transform.position}");
         toasterReference = GameObject.Find("Toaster").GetComponent<Toaster>();
     }
 
