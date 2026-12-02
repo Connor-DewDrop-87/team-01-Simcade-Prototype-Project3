@@ -14,3 +14,8 @@ Asset sourced from the Unity Asset Store and made by JeffamazedDev
 https://assetstore.unity.com/packages/3d/props/food/stylized-bread-serving-279531
 
 Asset sourced from the Unity Asset Store and made by Yodah_the_cat
+
+# Other Props
+https://assetstore.unity.com/packages/3d/props/interior/dollhouse-free-modular-low-poly-interiors-furniture-room-kit-411314
+
+Asset sourced from the Unity Asset Store and made by ForgeWorks
