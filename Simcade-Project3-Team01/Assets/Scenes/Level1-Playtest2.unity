@@ -215,8 +215,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6744284759050801940, guid: 0b66156730768c943b247f0230a43310, type: 3}
+      propertyPath: m_Height
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6744284759050801940, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: m_Center.y
-      value: 1.56
+      value: 1.08
       objectReference: {fileID: 0}
     - target: {fileID: 6744284759050801940, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits

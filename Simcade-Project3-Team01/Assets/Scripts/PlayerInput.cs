@@ -74,10 +74,13 @@ public class Player : MonoBehaviour
     {
         if (toasterReference.GameOver==true)
         {
-            // Do Nothing
+            HandleMovement();
+            isGrounded();
+            HandleMouseLookAll();
             return;
         }
-        HandleMouseLook();
+        HandleMouseLookX();
+        isGrounded();
         if (Input.GetKeyDown(KeyCode.Q))
         {
             if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
@@ -115,7 +118,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    void HandleMouseLook()
+    void HandleMouseLookX()
     {
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity; //These are not scaled by deltaTime. If things get jittery, add * Time.deltaTime and increase sensivity by 100x
         yRotation += mouseX;
@@ -124,7 +127,17 @@ public class Player : MonoBehaviour
 
     }
 
-    void HandleMovement()
+    void HandleMouseLookAll()
+    {
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity; //These are not scaled by deltaTime. If things get jittery, add * Time.deltaTime and increase sensivity by 100x
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        xRotation -= mouseY;
+        yRotation += mouseX;
+        xRotation = Mathf.Clamp(xRotation, -85f, 85f);
+        transform.localRotation = Quaternion.Euler(xRotation, yRotation, 0);
+    }
+
+    void isGrounded()
     {
         //if the player is on the ground, reset coyoteTime. If they are not on the ground, count down.
         if (controller.isGrounded)
@@ -135,24 +148,6 @@ public class Player : MonoBehaviour
         //This makes sure the player stays on the ground. Sometimes physics are weird and you can get air when moving quickly.
         if (controller.isGrounded && velocity.y < 0f)
             velocity.y = -2f;
-
-        //Input (Player can only move on the X Axis)
-        float x = Input.GetAxis("Horizontal");
-
-        //Calculate target movement direction
-        Vector3 move = transform.right * x;
-
-        // Determine current speed
-        float currentSpeed = moveSpeed;
-
-        if (Input.GetKey(KeyCode.LeftShift) && Mathf.Abs(Input.GetAxis("Vertical")) > 0.1f)
-        {
-            currentSpeed = sprintSpeed;
-        }
-
-        //Go there!
-        controller.Move(move * currentSpeed * Time.deltaTime);
-
         //If the player hits spacebar and the coyoteTime is reset, you can jump
         if (Input.GetButtonDown("Jump") && coyoteTime > 0f)
         {
@@ -188,6 +183,31 @@ public class Player : MonoBehaviour
 
         //No matter what the jumping scenario (?) is, apply that to the character controller. If no jump is being pressed, then we are scaling by 0 so nothing happens.
         controller.Move(Vector3.up * velocity.y * Time.deltaTime);
+    }
+
+    void HandleMovement()
+    {
+        
+
+        //Input (Player can only move on the X Axis)
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
+
+        //Calculate target movement direction
+        Vector3 move = transform.right * x + transform.forward * z;
+
+        // Determine current speed
+        float currentSpeed = moveSpeed;
+
+        if (Input.GetKey(KeyCode.LeftShift) && Mathf.Abs(Input.GetAxis("Vertical")) > 0.1f)
+        {
+            currentSpeed = sprintSpeed;
+        }
+
+        //Go there!
+        controller.Move(move * currentSpeed * Time.deltaTime);
+
+        
     }
 
     void HandlePowerDistance()
