@@ -186,3 +186,6 @@ MonoBehaviour:
   type: 0
   timeLeft: 60
   amountOfToasts: 10
+  particlesOn: 0
+  winParticles: {fileID: 8566387151121459549, guid: 748f4d99646b54e42867779526d84fc4, type: 3}
+  loseParticles: {fileID: 8566387151121459549, guid: 7ce43319c2083ac4a828f6d2fa5e05d4, type: 3}

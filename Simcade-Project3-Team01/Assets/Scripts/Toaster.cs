@@ -2,6 +2,7 @@ using NUnit.Framework;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Toaster : MonoBehaviour
 {
@@ -18,9 +19,21 @@ public class Toaster : MonoBehaviour
     public float timeLeft = 60;
     // Limit
     public int amountOfToasts = 10;
+    // Win or Lose Particles
+    public bool particlesOn = false;
+    public GameObject winParticles;
+    public GameObject loseParticles;
+    // Win or Lose Text
+    public GameObject backgroundOfText;
+    public TextMeshProUGUI winOrLoseText;
+    public string levelToReset;
     void Start()
     {
         gameText = GameObject.Find("GameType").GetComponent<TextMeshProUGUI>();
+        backgroundOfText = GameObject.Find("WinTextBacking");
+        winOrLoseText = GameObject.Find("WinText").GetComponent<TextMeshProUGUI>();
+        backgroundOfText.SetActive(false);
+        
     }
 
     void Update()
@@ -50,13 +63,34 @@ public class Toaster : MonoBehaviour
         }
         if (GameOver==true)
         {
+            // Save the current Scene for Later so it can be reset
+            levelToReset = SceneManager.GetActiveScene().name;
+            backgroundOfText.SetActive(true);
             if (GameLost == true)
             {
-                Debug.Log("You lost the Game!!!");
+                if (particlesOn == false)
+                {
+                    winOrLoseText.text = "You Ran Out of Time!\nTry Again? (Press Space)";
+                    Instantiate(loseParticles, transform);
+                    particlesOn = true;
+                    Debug.Log("You Lost the Game!!!");
+                }
             }
             else
             {
-                Debug.Log("You Won the Game!!!");
+                if (particlesOn == false)
+                {
+                    winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
+                    Instantiate(winParticles, transform);
+                    particlesOn = true;
+                    Debug.Log("You Won the Game!!!");
+                }
+                
+            }
+            // Reset Scene
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                SceneManager.LoadScene(levelToReset);
             }
         }
     }
