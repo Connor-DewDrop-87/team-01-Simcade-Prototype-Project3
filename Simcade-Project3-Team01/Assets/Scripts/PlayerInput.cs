@@ -41,6 +41,7 @@ public class Player : MonoBehaviour
     public GameObject toastPrefab;
     public float Power = 10;
     public float maxPower = 10;
+    public float minPower = 2;
     public Vector3 strikeAngleForce;
     public Vector3 toastOffSet;
     public bool powerBarUp = false;
@@ -68,6 +69,7 @@ public class Player : MonoBehaviour
         //Hide the cursor. Hit ESC to bring it back.
         Cursor.lockState = CursorLockMode.Locked;
         toasterReference = GameObject.Find("Toaster").GetComponent<Toaster>();
+        Power = minPower;
     }
 
     void Update()
@@ -108,7 +110,7 @@ public class Player : MonoBehaviour
                 powerBarUp = false;
                 powerBarReference.SetActive(false);
                 // Reset Power
-                Power = 0;
+                Power = minPower;
             } 
         }
         // Only while the Power Bar is up, animate the Power Bar
@@ -220,32 +222,38 @@ public class Player : MonoBehaviour
         // Quadrent 1 (Right Forward)
         if (angleTheta >= 0 && angleTheta <= 0.7071068f)
         {
-            zPoint = Power * (1 - angleTheta);
+            zPoint = Power * (0.6755902f - angleTheta);
             xPoint = Power * (angleTheta);
-            toastOffSet.z = 1 - angleTheta;
+            toastOffSet.z = 0.6755902f - angleTheta;
             toastOffSet.x = angleTheta;
         }
         // Quadrent 2 (Left Forward)
         if (angleTheta < 0 && angleTheta >= -0.7071068f)
         {
-            zPoint = Power * (1 + angleTheta);
+            zPoint = Power * (0.6755902f + angleTheta);
             xPoint = Power * (angleTheta);
-            toastOffSet.z = 1 + angleTheta;
+            toastOffSet.z = 0.6755902f + angleTheta;
             toastOffSet.x = angleTheta;
         }
         // Calculate the Force/Direction of the Bread
-        strikeAngleForce = new Vector3(xPoint, Power, zPoint);
+        strikeAngleForce = new Vector3(xPoint, 10, zPoint);
         
     }
 
     void HandlePowerBar()
     {
         Power += Time.deltaTime * powerBarSpeed;
-        if (Power > maxPower || Power < 0)
+        if (Power > maxPower)
         {
+            Power = maxPower;
             powerBarSpeed *= -1;
         }
-        powerBarReference.transform.localScale = new Vector3(1, Power / maxPower, 1);
+        if (Power < minPower)
+        {
+            Power = minPower;
+            powerBarSpeed *= -1;
+        }
+        powerBarReference.transform.localScale = new Vector3(1, (Power / maxPower), 1);
     }
 
     void CreateToast()

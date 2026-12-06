@@ -155,6 +155,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3286309474309599375, guid: 0b66156730768c943b247f0230a43310, type: 3}
+      propertyPath: maxPower
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3286309474309599375, guid: 0b66156730768c943b247f0230a43310, type: 3}
       propertyPath: toastOffSet.x
       value: 0
       objectReference: {fileID: 0}
