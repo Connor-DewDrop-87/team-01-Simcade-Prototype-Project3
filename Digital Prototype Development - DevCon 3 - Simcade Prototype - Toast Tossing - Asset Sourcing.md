@@ -19,3 +19,31 @@ Asset sourced from the Unity Asset Store and made by Yodah_the_cat
 https://assetstore.unity.com/packages/3d/props/interior/dollhouse-free-modular-low-poly-interiors-furniture-room-kit-411314
 
 Asset sourced from the Unity Asset Store and made by ForgeWorks
+# Audio - Music
+https://pixabay.com/music/main-title-intense-intense-chase-investigation-music-412316/
+
+Asset sourced from Pixabay and made by Hitslab
+
+https://pixabay.com/music/synthwave-background-music-618629/
+
+Asset sourced from Pixabay and made by JonasBlakewood
+# Audio - SFX
+https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/
+
+Asset sourced from Pixabay and made by DRAGON-STUDIO
+
+https://pixabay.com/sound-effects/film-special-effects-jump-sound-531048/
+
+Asset sourced from Pixabay and made by Bestuploadsever67aryan
+
+https://pixabay.com/sound-effects/household-toaster-44960/
+
+Asset sourced from Pixabay and made by freesound_community
+
+https://pixabay.com/sound-effects/film-special-effects-walking-sound-effect-272246/
+
+Asset sourced from Pixabay and made by u_3x9ga8wevj
+
+https://pixabay.com/sound-effects/film-special-effects-sound-effect-uk-tvla-tea-alarm-315339/
+
+Asset sourced from Pixabay and made by ScottishPerson
