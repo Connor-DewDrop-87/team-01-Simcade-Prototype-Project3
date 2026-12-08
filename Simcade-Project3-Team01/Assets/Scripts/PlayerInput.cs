@@ -220,6 +220,7 @@ public class Player : MonoBehaviour
         float angleTheta = transform.rotation.y;
         Debug.Log($"Angle: {angleTheta}");
         // Quadrent 1 (Right Forward)
+        // Need to use these specific constants because Unity is weird and uses Radians for the Code but Degrees for the Editor
         if (angleTheta >= 0 && angleTheta <= 0.7071068f)
         {
             zPoint = Power * (0.6755902f - angleTheta);
