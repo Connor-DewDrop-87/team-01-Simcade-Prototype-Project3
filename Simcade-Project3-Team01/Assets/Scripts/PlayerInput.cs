@@ -48,6 +48,12 @@ public class Player : MonoBehaviour
     public GameObject powerBarReference;
     public float powerBarSpeed = 3f;
     Toaster toasterReference;
+
+    // Insert Audio Source Here
+    public AudioSource throwSFX;
+    public AudioSource jumpSFX;
+    public AudioSource walkSFX;
+
     void OnValidate()
     {
         // Snap values to increments of 0.5
@@ -111,7 +117,7 @@ public class Player : MonoBehaviour
                 powerBarReference.SetActive(false);
                 // Reset Power
                 Power = minPower;
-            } 
+            }
         }
         // Only while the Power Bar is up, animate the Power Bar
         if (powerBarUp==true)
@@ -164,6 +170,9 @@ public class Player : MonoBehaviour
 
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);
             coyoteTime = 0f; // reset coyote time
+
+            // Play Jump Sound
+            jumpSFX.Play();
         }
 
         //Jump height: tap vs hold
@@ -209,7 +218,18 @@ public class Player : MonoBehaviour
         //Go there!
         controller.Move(move * currentSpeed * Time.deltaTime);
 
-        
+        // Play walking sound if moving
+        if (Mathf.Abs(x) > 0.1f || Mathf.Abs(z) > 0.1f)
+        {
+            if (!walkSFX.isPlaying)
+            {
+                walkSFX.Play();
+            }
+        }
+        else
+        {
+            walkSFX.Stop();
+        }
     }
 
     void HandlePowerDistance()
@@ -263,6 +283,9 @@ public class Player : MonoBehaviour
         tb.force = strikeAngleForce;
         // Ensures the Toast Spawns on the Player
         Instantiate(toastPrefab,CameraRef.position+toastOffSet,this.transform.rotation);
+
+        // Play Throw Sound
+        throwSFX.Play();
     }
 
 
