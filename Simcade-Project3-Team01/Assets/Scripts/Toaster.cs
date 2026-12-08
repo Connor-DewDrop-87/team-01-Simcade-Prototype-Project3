@@ -27,6 +27,10 @@ public class Toaster : MonoBehaviour
     public GameObject backgroundOfText;
     public TextMeshProUGUI winOrLoseText;
     public string levelToReset;
+
+    // Audio Sources for Lose & Win
+    public AudioSource loseSFX;
+    public AudioSource winSFX;
     void Start()
     {
         gameText = GameObject.Find("GameType").GetComponent<TextMeshProUGUI>();
@@ -74,6 +78,9 @@ public class Toaster : MonoBehaviour
                     Instantiate(loseParticles, transform);
                     particlesOn = true;
                     Debug.Log("You Lost the Game!!!");
+
+                    // Play Lose Sound
+                    loseSFX.Play();
                 }
             }
             else
@@ -84,6 +91,9 @@ public class Toaster : MonoBehaviour
                     Instantiate(winParticles, transform);
                     particlesOn = true;
                     Debug.Log("You Won the Game!!!");
+
+                    // Play Win Sound
+                    winSFX.Play();
                 }
                 
             }
