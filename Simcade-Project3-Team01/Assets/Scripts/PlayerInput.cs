@@ -89,7 +89,7 @@ public class Player : MonoBehaviour
         }
         HandleMouseLookX();
         isGrounded();
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
             {
@@ -156,33 +156,6 @@ public class Player : MonoBehaviour
         //This makes sure the player stays on the ground. Sometimes physics are weird and you can get air when moving quickly.
         if (controller.isGrounded && velocity.y < 0f)
             velocity.y = -2f;
-        //If the player hits spacebar and the coyoteTime is reset, you can jump
-        if (Input.GetButtonDown("Jump") && coyoteTime > 0f)
-        {
-            //Ooo...kinematics! v^2 = u^2 + 2(as) - AKA the third suvat equation
-            //i.e., final velocity calculation is initial velocity squared + 2 * (acceleration * vector displacement [how far, and in what direction an object has moved
-            //from its initial point to its end point])
-            //0 = u^2 + 2 * a * s
-            //u^2 = -2 * a * s
-            //Therefore, u = ?-2 * a * s
-
-            //Neat, eh?
-
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);
-            coyoteTime = 0f; // reset coyote time
-
-            // Play Jump Sound
-            jumpSFX.Play();
-        }
-
-        //Jump height: tap vs hold
-        if (velocity.y > 0f && !Input.GetButton("Jump"))
-        {
-            //Apply extra gravity while rising to shorten jump. You have to do this a bit differently than with a RB.
-            //lowJumpFraction = fraction of gravity applied for short jump (0 < value < 1)
-            velocity.y += Physics.gravity.y * (1f / Mathf.Clamp(lowJumpFraction, 0.01f, 1f) - 1f) * Time.deltaTime;
-        }
-
         //Apply extra gravity when falling
         if (velocity.y < 0f)
         {
@@ -198,8 +171,6 @@ public class Player : MonoBehaviour
 
     void HandleMovement()
     {
-        
-
         //Input (Player can only move on the X Axis)
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");

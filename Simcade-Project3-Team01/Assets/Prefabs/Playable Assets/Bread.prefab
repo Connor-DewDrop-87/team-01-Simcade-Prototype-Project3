@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afd65ae783410d84d8b4728447867761, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Toast
-  force: {x: 1.6651716, y: 8.442808, z: 6.7776365}
+  force: {x: -0.94258255, y: 10, z: 4.6826954}
   despawnTime: 5
 --- !u!54 &6191033180844896616
 Rigidbody:
@@ -154,4 +154,4 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
