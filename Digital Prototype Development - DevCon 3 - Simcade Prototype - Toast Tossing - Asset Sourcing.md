@@ -47,3 +47,15 @@ Asset sourced from Pixabay and made by u_3x9ga8wevj
 https://pixabay.com/sound-effects/film-special-effects-sound-effect-uk-tvla-tea-alarm-315339/
 
 Asset sourced from Pixabay and made by ScottishPerson
+# Fonts
+https://www.dafont.com/bread-2.font?text=You%27ve+made+toast%21
+
+Asset sourced from DaFont and made by Staircase Studio
+# Images
+https://png.pngtree.com/png-vector/20250328/ourmid/pngtree-kawaii-toast-illustration---cute-bread-clipart-png-image_15893242.png
+
+Asset sourced from PNGTree
+
+https://dribbble.com/shots/27029801-The-Burnt-Toast-Robot
+
+Asset sourced from Dribbble and made by Nick Volkert
