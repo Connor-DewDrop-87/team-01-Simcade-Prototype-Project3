@@ -7,12 +7,13 @@ public class MusicBoxController : MonoBehaviour
     public GameObject winMusic;
 
     // Reference to the Toaster script
-    public Toaster musicControl;
+    public GameManager musicControl;
 
     void Start()
     {
         // Ensure that the in-game music starts playing at the beginning
         inGameMusic.SetActive(true);
+        musicControl = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
     void FixedUpdate()
     {

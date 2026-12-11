@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    GameManager GM;
     [Header("Movement Stuff")]
     [Range(0, 20)]
     public float moveSpeed = 6f;
@@ -47,7 +48,6 @@ public class Player : MonoBehaviour
     public bool powerBarUp = false;
     public GameObject powerBarReference;
     public float powerBarSpeed = 3f;
-    Toaster toasterReference;
 
     // Insert Audio Source Here
     public AudioSource throwSFX;
@@ -74,13 +74,13 @@ public class Player : MonoBehaviour
         powerBarReference.SetActive(false);
         //Hide the cursor. Hit ESC to bring it back.
         Cursor.lockState = CursorLockMode.Locked;
-        toasterReference = GameObject.Find("Toaster").GetComponent<Toaster>();
         Power = minPower;
+        GM = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     void Update()
     {
-        if (toasterReference.GameOver==true)
+        if (GM.GameOver==true)
         {
             HandleMovement();
             isGrounded();
@@ -91,7 +91,7 @@ public class Player : MonoBehaviour
         isGrounded();
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (toasterReference.type == Toaster.GameType.LIMIT && toasterReference.amountOfToasts == 0)
+            if (GM.type == GameManager.GameType.LIMIT && GM.amountOfToasts == 0)
             {
                 // Don't do anything if the Game Type is LIMIT and the Toast Amount is 0
                 return;
@@ -108,9 +108,9 @@ public class Player : MonoBehaviour
                 HandlePowerDistance();
                 CreateToast();
                 // Decrease the amount of Toasts if the GameType is LIMIT
-                if (toasterReference.type == Toaster.GameType.LIMIT)
+                if (GM.type == GameManager.GameType.LIMIT)
                 {
-                    toasterReference.amountOfToasts--;
+                    GM.amountOfToasts--;
                 }
                 // Don't show power bar
                 powerBarUp = false;
