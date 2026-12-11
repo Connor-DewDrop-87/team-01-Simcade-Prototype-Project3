@@ -24,7 +24,8 @@ public class Toaster : MonoBehaviour
     public GameObject winParticles;
     public GameObject loseParticles;
     // Win or Lose Text
-    public GameObject backgroundOfText;
+    public GameObject backgroundOfWinText;
+    public GameObject backgroundOfLoseText;
     public TextMeshProUGUI winOrLoseText;
     public string levelToReset;
 
@@ -34,10 +35,11 @@ public class Toaster : MonoBehaviour
     void Start()
     {
         gameText = GameObject.Find("GameType").GetComponent<TextMeshProUGUI>();
-        backgroundOfText = GameObject.Find("WinTextBacking");
         winOrLoseText = GameObject.Find("WinText").GetComponent<TextMeshProUGUI>();
-        backgroundOfText.SetActive(false);
-        
+        backgroundOfWinText = GameObject.Find("WinTextBacking");
+        backgroundOfLoseText = GameObject.Find("LoseTextBacking");
+        backgroundOfWinText.SetActive(false);
+        backgroundOfLoseText.SetActive(false);
     }
 
     void Update()
@@ -69,9 +71,9 @@ public class Toaster : MonoBehaviour
         {
             // Save the current Scene for Later so it can be reset
             levelToReset = SceneManager.GetActiveScene().name;
-            backgroundOfText.SetActive(true);
             if (GameLost == true)
             {
+                backgroundOfLoseText.SetActive(true);
                 if (particlesOn == false)
                 {
                     winOrLoseText.text = "You Ran Out of Time!\nTry Again? (Press Space)";
@@ -85,6 +87,7 @@ public class Toaster : MonoBehaviour
             }
             else
             {
+                backgroundOfWinText.SetActive(true);
                 if (particlesOn == false)
                 {
                     winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
