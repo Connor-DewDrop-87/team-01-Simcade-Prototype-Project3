@@ -5,8 +5,10 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     TextMeshProUGUI gameText;
+    // Win or Lose States
     public bool GameOver = false;
     public bool GameLost = false;
+    public int applianceIndex = 0;
     public enum GameType
     {
         TIMED,
@@ -31,6 +33,10 @@ public class GameManager : MonoBehaviour
     private AudioSource ass;
     public AudioClip loseSFX;
     public AudioClip winSFX;
+    // Connection to Kitchen Objects
+    public GameObject Toaster;
+    public GameObject Blender;
+    public GameObject Microwave;
     void Start()
     {
         gameText = GameObject.Find("GameType").GetComponent<TextMeshProUGUI>();
@@ -40,6 +46,9 @@ public class GameManager : MonoBehaviour
         backgroundOfWinText.SetActive(false);
         backgroundOfLoseText.SetActive(false);
         ass = GetComponent<AudioSource>();
+        Toaster = GameObject.Find("Toaster");
+        Microwave = GameObject.Find("Microwave");
+        Blender = GameObject.Find("Mixer");
     }
 
     void Update()
@@ -69,46 +78,69 @@ public class GameManager : MonoBehaviour
         }
         if (GameOver == true)
         {
-            // Save the current Scene for Later so it can be reset
-            levelToReset = SceneManager.GetActiveScene().name;
-            if (GameLost == true)
-            {
-                backgroundOfLoseText.SetActive(true);
-                if (particlesOn == false)
-                {
-                    winOrLoseText.text = "You Ran Out of Time!\nTry Again? (Press Space)";
-                    Instantiate(loseParticles, transform);
-                    particlesOn = true;
-                    Debug.Log("You Lost the Game!!!");
+            CheckWinorLose();
+        }
+    }
 
-                    // Play Lose Sound
-                    ass.clip = loseSFX;
-                }
-            }
-            else
+    public void CheckWinorLose()
+    {
+        // Save the current Scene for Later so it can be reset
+        levelToReset = SceneManager.GetActiveScene().name;
+        if (GameLost == true)
+        {
+            backgroundOfLoseText.SetActive(true);
+            if (particlesOn == false)
             {
-                backgroundOfWinText.SetActive(true);
-                if (particlesOn == false)
-                {
-                    winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
-                    Instantiate(winParticles, transform);
-                    particlesOn = true;
-                    Debug.Log("You Won the Game!!!");
+                winOrLoseText.text = "You Ran Out of Time!\nTry Again? (Press Space)";
+                Instantiate(loseParticles, Toaster.transform);
+                particlesOn = true;
+                Debug.Log("You Lost the Game!!!");
 
-                    // Play Win Sound
-                    ass.clip = winSFX;
-                }
-
-            }
-            if (ass.isPlaying == false)
-            {
+                // Play Lose Sound
+                ass.clip = loseSFX;
                 ass.Play();
             }
-            // Reset Scene
-            if (Input.GetKeyDown(KeyCode.Space))
+        }
+        else
+        {
+            backgroundOfWinText.SetActive(true);
+            if (particlesOn == false)
             {
-                SceneManager.LoadScene(levelToReset);
+                CheckApplianceIndex(applianceIndex);
+                particlesOn = true;
+                Debug.Log("You Won the Game!!!");
+                // Play Win Sound
+                ass.Play();
             }
+
+        }
+        // Reset Scene
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SceneManager.LoadScene(levelToReset);
+        }
+    }
+
+    public void CheckApplianceIndex(int app)
+    {
+        // Check where the Player Threw the Bread into
+        if (app == 0) // Toaster
+        {
+            winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
+            Instantiate(winParticles, Toaster.transform);
+            ass.clip = winSFX;
+        }
+        if (app == 1) // Blender
+        {
+            winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
+            Instantiate(winParticles, Blender.transform);
+            ass.clip = winSFX;
+        }
+        if (app == 2) // Microwave
+        {
+            winOrLoseText.text = "You made Toast!\nTry Again? (Press Space)";
+            Instantiate(winParticles, Microwave.transform);
+            ass.clip = winSFX;
         }
     }
     // Reference used: https://gamedevbeginner.com/how-to-make-countdown-timer-in-unity-minutes-seconds/
